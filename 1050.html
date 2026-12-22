@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="robots" content="noindex, nofollow">
+    <title>1050 Steam Train</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Central Stylesheet Link -->
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  
+  <body>
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>1050 Steam Train</h1>
+    </div>
+
+    <!-- GAME SECTION -->
+    <div id="game"></div>
+
+    <!-- INFO -->
+    <div class="card">
+      <p>This Steam Locomotive built by Baldwin for the AT&SF is 2-6-2 Prairie Type. Built in 1903, it was brought to Riverside Park in 1955. In 2024, a large restoration project made the train safer for the public, added stairs to access the cab, and gave it a repaint.</p>
+    </div>
+    
+    <!-- HISTORIC PHOTOS -->
+    <div class="card">
+      <h2>Historic Install</h2>
+      <p class="subtitle">Swipe to explore photos of the past</p>
+      
+      <div class="photo-scroll">
+        <img src="images/1050SteamTrain/AT&SF 1050 Delivery.jpg">
+        <img src="images/1050SteamTrain/1050installfront.jpg.jpg">
+        <img src="images/1050SteamTrain/1050installrear.jpg.jpg">
+      </div>
+
+      <h2>Restoration</h2>
+      <div class="photo-scroll">
+        <img src="images/1050SteamTrain/1050partialprimer.jpg.jpg">
+        <img src="images/1050SteamTrain/1050partialpaint.jpg.jpg">
+        <img src="images/1050SteamTrain/1050wheelprimer.jpg.jpg">
+        <img src="images/1050SteamTrain/1050finaltent.jpg.jpg">
+      </div>
+    </div>
+
+    <script>
+      console.log("playing:", localStorage.getItem("playing"));
+      console.log("progress:", localStorage.getItem("progress"));
+      
+      const playing = localStorage.getItem("playing");
+      const progress = parseInt(localStorage.getItem("progress") || "0");
+
+      // CHANGE THESE NUMBERS PER PAGE
+      const requiredStep = 14;
+      const nextStep = 15;
+
+      if (playing === "yes") {
+        if (progress === requiredStep) {
+          // Correct Step
+          localStorage.setItem("progress", nextStep.toString());
+
+          document.getElementById("game").innerHTML = `
+            <div class="card">
+              <h2>CORRECT!</h2>
+              <p>You found the 1050 Steam Engine!!</p>
+              <p><strong>Next Clue:</strong> Find the horses that gallop around as music plays.</p>
+            </div>
+          `;
+
+        } else if (progress > requiredStep) {
+          // Review State
+          document.getElementById("game").innerHTML = `
+            <div class="card">
+              <p>You already found this location.</p>
+            </div>
+          `;
+
+        } else {
+          // Out of Sequence
+          document.getElementById("game").innerHTML = `
+            <div class="card">
+              <h2>Not quite</h2>
+              <p>Take another look at the clue and try again.</p>
+            </div>
+          `;
+        }
+      }
+    </script>
+
+  </body>
+</html>
+    
+  </body>
