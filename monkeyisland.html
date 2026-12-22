@@ -3,7 +3,7 @@
   <head>
     <meta name="robots" content="noindex, nofollow">
     <!-- 1. CHANGE: Location Title -->
-    <title>[Location Name] - Zoo Scavenger Hunt</title>
+    <title>[Monkey Island] - Zoo Scavenger Hunt</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Link to central stylesheet -->
@@ -56,7 +56,7 @@
       // ==========================================
 
       const playing = localStorage.getItem("playing");
-      const progress = parseInt(localStorage.getItem("progress") || "0");
+      const progress = parseInt(localStorage.getItem("progress") || "1");
 
       if (playing === "yes") {
         if (progress === requiredStep) {
@@ -92,7 +92,7 @@
         // Game not started
         document.getElementById("game").innerHTML = `
           <div class="card">
-            <h2>Welcome to the Scavenger Hunt!</h2>
+            <h2>Try the Scavenger Hunt!</h2>
             <p>Scan the QR code at the entrance or main gate to start playing.</p>
           </div>
         `;
