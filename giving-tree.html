@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="robots" content="noindex, nofollow">
+    <title>Zoo Giving Tree - Riverside Park</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Link to your central stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Interactive Tree Specific Styles -->
+    <style>
+      /* Container for the background image and absolute ornament links */
+      .interactive-container {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        margin: 15px auto;
+      }
+
+      .interactive-bg {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Clickable Ornaments */
+      .ornament {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        font-size: 32px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, filter 0.2s ease;
+        z-index: 10;
+        user-select: none;
+      }
+
+      .ornament:hover, 
+      .ornament:active {
+        transform: translate(-50%, -50%) scale(1.35);
+        filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+      }
+
+      /* Hover/Tap Tooltip Label */
+      .ornament .tooltip {
+        display: none;
+        position: absolute;
+        bottom: 115%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--primary, #2f4f2f);
+        color: #ffffff;
+        padding: 5px 10px;
+        font-size: 13px;
+        font-weight: bold;
+        border-radius: 6px;
+        white-space: nowrap;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        pointer-events: none;
+      }
+
+      .ornament:hover .tooltip,
+      .ornament:active .tooltip {
+        display: block;
+      }
+    </style>
+  </head>
+  
+  <body>
+
+    <!-- HEADER (Matches your site-wide styling) -->
+    <div class="header">
+      <h1>Zoo Giving Tree 🎄</h1>
+    </div>
+
+    <!-- MAIN INTERACTIVE SECTION -->
+    <div class="card">
+      <h2>Tap an Ornament to Gift an Item!</h2>
+      <p class="subtitle">Touch any ornament below to view and purchase that item on our Amazon Wishlist.</p>
+
+      <div class="interactive-container">
+        <!-- Main background image (Swap out anytime!) -->
+        <img src="images/giving-tree.jpg" alt="Zoo Enrichment Giving Tree" class="interactive-bg">
+
+        <!-- ORNAMENT 1: Otter Puzzle Feeder -->
+        <a href="YOUR_AMAZON_WISHLIST_URL_1" target="_blank" rel="noopener" class="ornament" style="top: 35%; left: 48%;" title="Otter Puzzle Feeder">
+          🎁 <span class="tooltip">Otter Feeder</span>
+        </a>
+
+        <!-- ORNAMENT 2: Tiger Heavy-Duty Ball -->
+        <a href="YOUR_AMAZON_WISHLIST_URL_2" target="_blank" rel="noopener" class="ornament" style="top: 55%; left: 30%;" title="Tiger Play Ball">
+          ⚽ <span class="tooltip">Tiger Play Ball</span>
+        </a>
+
+        <!-- ORNAMENT 3: Parrot Foraging Toy -->
+        <a href="YOUR_AMAZON_WISHLIST_URL_3" target="_blank" rel="noopener" class="ornament" style="top: 60%; left: 65%;" title="Parrot Foraging Toy">
+          🦜 <span class="tooltip">Parrot Toy</span>
+        </a>
+
+        <!-- ORNAMENT 4: Primate Hammock -->
+        <a href="YOUR_AMAZON_WISHLIST_URL_4" target="_blank" rel="noopener" class="ornament" style="top: 45%; left: 38%;" title="Primate Hammock">
+          🐒 <span class="tooltip">Primate Hammock</span>
+        </a>
+
+        <!-- ORNAMENT 5: Bear Honey / Scent Container -->
+        <a href="YOUR_AMAZON_WISHLIST_URL_5" target="_blank" rel="noopener" class="ornament" style="top: 72%; left: 52%;" title="Bear Enrichment">
+          🍯 <span class="tooltip">Bear Enrichment</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- EXPLANATION CARD -->
+    <div class="card">
+      <h2>Why Animal Enrichment Matters</h2>
+      <p>
+        Enrichment items encourage natural behaviors, keep our animals mentally sharp, and make daily life extra fun! When you order through our Amazon Wishlist, the items are delivered straight to our zookeeper team.
+      </p>
+    </div>
+
+  </body>
+</html>
+
