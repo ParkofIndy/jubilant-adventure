@@ -82,7 +82,7 @@
       .photo-scroll {
         display: flex;
         overflow-x: auto;
-        gap: 10px
+        gap: 10px;
         padding: 10px 0;
 
         scroll-snap-type: x mandatory;
@@ -91,7 +91,7 @@
 
       .photo-scroll img {
         width: 80vw;
-        max-width; 400px;
+        max-width: 400px;
         height: auto;
         flex-shrink: 0;
 
@@ -100,7 +100,7 @@
       }
 
       .video-container {
-            postition: relative;
+            position: relative;
             padding-bottom: 56.25%; /* 16:9 */
             height: 0;
       }
