@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- 1. CHANGE: Location Title -->
+    <title>[Location Name] - Zoo Scavenger Hunt</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Link to central stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  
+  <body>
+
+    <!-- HEADER -->
+    <div class="header">
+      <!-- 2. CHANGE: Header Title -->
+      <h1>[Location Name]</h1>
+    </div>
+
+    <!-- GAME SECTION (JS updates this automatically) -->
+    <div id="game"></div>
+
+    <!-- LOCATION INFORMATION -->
+    <div class="card">
+      <h2>About This Location</h2>
+      <!-- 3. CHANGE: Location description -->
+      <p>
+        [Add fun facts, history, or info about this scavenger hunt stop here.]
+      </p>
+    </div>
+    
+    <!-- PHOTOS / MEDIA -->
+    <div class="card">
+      <h2>Photos & Media</h2>
+      <p class="subtitle">Swipe to explore</p>
+      
+      <div class="photo-scroll">
+        <!-- 4. CHANGE: Image source paths -->
+        <img src="images/[FolderName]/photo1.jpg" alt="Photo 1">
+        <img src="images/[FolderName]/photo2.jpg" alt="Photo 2">
+        <img src="images/[FolderName]/photo3.jpg" alt="Photo 3">
+      </div>
+    </div>
+
+    <!-- SCAVENGER HUNT LOGIC -->
+    <script>
+      // ==========================================
+      // 5. CHANGE THESE VALUES FOR EACH NEW PAGE
+      // ==========================================
+      const locationName = "[Location Name]";
+      const requiredStep = 8; // The step number required to reach this page
+      const nextStep = 9;     // The next step number recorded upon arrival
+      const nextClueText = "Find the giant splash pad near the concession stand.";
+      // ==========================================
+
+      const playing = localStorage.getItem("playing");
+      const progress = parseInt(localStorage.getItem("progress") || "0");
+
+      if (playing === "yes") {
+        if (progress === requiredStep) {
+          // Correct sequence: Advance player progress
+          localStorage.setItem("progress", nextStep.toString());
+
+          document.getElementById("game").innerHTML = `
+            <div class="card">
+              <h2>CORRECT! 🎉</h2>
+              <p>You found the <strong>${locationName}</strong>!</p>
+              <p><strong>Next Clue:</strong> ${nextClueText}</p>
+            </div>
+          `;
+
+        } else if (progress > requiredStep) {
+          // Already visited
+          document.getElementById("game").innerHTML = `
+            <div class="card">
+              <p>📍 You have already found this location.</p>
+            </div>
+          `;
+
+        } else {
+          // Out of sequence
+          document.getElementById("game").innerHTML = `
+            <div class="card">
+              <h2>Not quite yet!</h2>
+              <p>You haven't unlocked this clue yet. Check your current clue and try again.</p>
+            </div>
+          `;
+        }
+      } else {
+        // Game not started
+        document.getElementById("game").innerHTML = `
+          <div class="card">
+            <h2>Welcome to the Scavenger Hunt!</h2>
+            <p>Scan the QR code at the entrance or main gate to start playing.</p>
+          </div>
+        `;
+      }
+    </script>
+    
+  </body>
+</html>
