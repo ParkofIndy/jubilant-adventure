@@ -1,0 +1,160 @@
+:root {
+  --primary: #2f4f2f;
+  --primary-light: #3f6b3f;
+  --button-bg: #4a6b3f;
+  --button-active: #3b5532;
+  --bg-gradient-start: #f6f4ee;
+  --bg-gradient-end: #e9e6dd;
+  --text-color: #222222;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 16px;
+  background: linear-gradient(to bottom, var(--bg-gradient-start), var(--bg-gradient-end));
+  color: var(--text-color);
+}
+
+.header {
+  background: linear-gradient(to right, var(--primary), var(--primary-light));
+  color: #ffffff;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: var(--button-bg);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  border: none;
+  border-radius: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+.button:active {
+  transform: scale(0.97);
+  background: var(--button-active);
+}
+
+.animal-profile {
+  list-style: none;
+  padding: 0;
+}
+
+.animal-profile li {
+  margin-bottom: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+h2 {
+  color: var(--primary);
+  margin-top: 0;
+}
+
+.subtitle {
+  font-size: 0.9em;
+  color: #666666;
+  margin-top: -5px;
+  margin-bottom: 10px;
+}
+
+/* Photo Scroller */
+.photo-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 10px 0;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.photo-scroll img {
+  width: 80vw;
+  max-width: 400px;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 8px;
+  scroll-snap-align: start;
+}
+
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+}
+
+.video-container iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+/* Interactive Image Container */
+.interactive-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.interactive-bg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+/* Clickable Ornaments */
+.ornament {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 28px; /* Uses emoji icons, or swap with small <img> icons */
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  z-index: 10;
+}
+
+.ornament:hover, 
+.ornament:active {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+/* Optional Tooltip label on tap/hover */
+.ornament .tooltip {
+  display: none;
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.ornament:hover .tooltip,
+.ornament:active .tooltip {
+  display: block;
+}
