@@ -1,3 +1,46 @@
+<!--
+/* OFFICIAL SITE BANNER */
+.site-banner {
+  background: linear-gradient(135deg, var(--primary, #2f4f2f), var(--primary-light, #3f6b3f));
+  color: #ffffff;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  border-bottom: 3px solid #d4af37; /* Warm gold accent line */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banner-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.park-name {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #e0ece0;
+  font-weight: bold;
+}
+
+.page-title {
+  margin: 2px 0 0 0;
+  font-size: 24px;
+  color: #ffffff;
+}
+
+/* Optional Park Badge/Icon on the right */
+.banner-badge {
+  font-size: 26px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+-->
+
 :root {
   --primary: #2f4f2f;
   --primary-light: #3f6b3f;
