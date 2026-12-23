@@ -69,7 +69,7 @@
       const locationName = "[Location Name]";
       const requiredStep = 14; // The step number required to reach this page
       const nextStep = 15;     // The next step number recorded upon arrival
-      const nextClueText = "Find the giant splash pad near the concession stand.";
+      /* const nextClueText = "Find the giant splash pad near the concession stand."; */
       // ==========================================
 
       const playing = localStorage.getItem("playing");
@@ -80,6 +80,7 @@
           // Correct sequence: Advance player progress
           localStorage.setItem("progress", nextStep.toString());
 
+         /*
           document.getElementById("game").innerHTML = `
             <div class="card">
               <h2>CORRECT! 🎉</h2>
@@ -87,6 +88,17 @@
               <p><strong>Next Clue:</strong> ${nextClueText}</p>
             </div>
           `;
+          */
+
+          <div class="card">
+          <h2>CORRECT! 🎉</h2>
+          <p>You found the <strong>Carousel</strong> and completed the Zoo Scavenger Hunt!</p>
+          <p>
+          <a href="prize.html" class="button" style="display:inline-block; margin-top:10px; padding:12px 20px; background:var(--primary, #2f4f2f); color:#fff; text-decoration:none; border-radius:8px; font-weight:bold;">
+          🎁 Click Here to Claim Your Prize!
+          </a>
+          </p>
+          </div>
 
         } else if (progress > requiredStep) {
           // Already visited
