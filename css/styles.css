@@ -1,4 +1,4 @@
-<!--
+/*
 /* OFFICIAL SITE BANNER */
 .site-banner {
   background: linear-gradient(135deg, var(--primary, #2f4f2f), var(--primary-light, #3f6b3f));
@@ -39,7 +39,7 @@
   padding: 6px 10px;
   border-radius: 8px;
 }
--->
+*/
 
 :root {
   --primary: #2f4f2f;
