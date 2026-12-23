@@ -1,0 +1,122 @@
+<!-- DYNAMIC GIVING TREE CARD -->
+<div class="card">
+  <h2 id="theme-headline">Zoo Giving Tree</h2>
+  <p class="subtitle" id="theme-subtitle">Tap an item to gift enrichment to our animals!</p>
+
+  <div class="interactive-container" id="interactive-box">
+    <!-- Background image and clickable ornaments will be dynamically loaded here by JavaScript -->
+  </div>
+</div>
+
+<script>
+  // 1. DEFINE YOUR THEMES & DATE RANGES
+  const themes = [
+    {
+      name: "Halloween",
+      // Active: October 1st to October 31st (Month is 0-indexed: 9 = Oct)
+      startMonth: 9, startDay: 1,
+      endMonth: 9, endDay: 31,
+      headline: "Spooktacular Animal Treats 🎃",
+      subtitle: "Tap a pumpkin or treat to gift a spooky enrichment item!",
+      bgImage: "images/giving-halloween.jpg",
+      ornaments: [
+        { icon: "🎃", top: "40%", left: "35%", title: "Otter Pumpkin Feeder", url: "YOUR_AMAZON_LINK_1" },
+        { icon: "👻", top: "55%", left: "60%", title: "Primate Ghost Blanket", url: "YOUR_AMAZON_LINK_2" },
+        { icon: "🦇", top: "30%", left: "55%", title: "Bat Foraging Box", url: "YOUR_AMAZON_LINK_3" }
+      ]
+    },
+     {
+      name: "Thanksgiving",
+      // Active: Nov 1st to Nov 31st (Month is 0-indexed: 10 = Nov)
+      startMonth: 10, startDay: 1,
+      endMonth: 10, endDay: 31,
+      headline: "Giving Thanks and Sharing Treats",
+      subtitle: "Tap a pumpkin or treat to gift enrichment item",
+      bgImage: "images/giving-halloween.jpg",
+      ornaments: [
+        { icon: "🎃", top: "40%", left: "35%", title: "Otter Pumpkin Feeder", url: "YOUR_AMAZON_LINK_1" },
+        { icon: "👻", top: "55%", left: "60%", title: "Primate Ghost Blanket", url: "YOUR_AMAZON_LINK_2" },
+        { icon: "🦇", top: "30%", left: "55%", title: "Bat Foraging Box", url: "YOUR_AMAZON_LINK_3" }
+      ]
+    },
+    {
+      name: "Christmas",
+      // Active: November 15th to December 31st (10 = Nov, 11 = Dec)
+      startMonth: 11, startDay: 1,
+      endMonth: 11, endDay: 31,
+      headline: "Christmas Giving Tree 🎄",
+      subtitle: "Tap an ornament to gift an item from our Amazon Wishlist!",
+      bgImage: "images/giving-tree.jpg",
+      ornaments: [
+        { icon: "🎁", top: "35%", left: "48%", title: "Otter Puzzle Feeder", url: "YOUR_AMAZON_LINK_1" },
+        { icon: "⚽", top: "55%", left: "30%", title: "Tiger Play Ball", url: "YOUR_AMAZON_LINK_2" },
+        { icon: "🦜", top: "60%", left: "65%", title: "Parrot Foraging Toy", url: "YOUR_AMAZON_LINK_3" }
+      ]
+    },
+    {
+      name: "Spring",
+      // Active: March 1st to April 30th (2 = Mar, 3 = Apr)
+      startMonth: 2, startDay: 1,
+      endMonth: 3, endDay: 30,
+      headline: "Spring Enrichment Sprout 🌱",
+      subtitle: "Tap a spring bloom to help our animals bloom with fun!",
+      bgImage: "images/giving-spring.jpg",
+      ornaments: [
+        { icon: "🌸", top: "42%", left: "40%", title: "Flower Forager", url: "YOUR_AMAZON_LINK_1" },
+        { icon: "🐣", top: "60%", left: "50%", title: "Egg Feeder Toy", url: "YOUR_AMAZON_LINK_2" }
+      ]
+    }
+  ];
+
+  // 2. DEFAULT FALLBACK THEME (Used anytime outside specific holidays, e.g. Summer)
+  const defaultTheme = {
+    headline: "Year-Round Zoo Enrichment 🐾",
+    subtitle: "Tap a paw print to gift an enrichment item to our animals!",
+    bgImage: "images/giving-general.jpg",
+    ornaments: [
+      { icon: "🐾", top: "40%", left: "45%", title: "Heavy Duty Ball", url: "YOUR_AMAZON_LINK_1" },
+      { icon: "🍖", top: "58%", left: "35%", title: "Carnivore Puzzle", url: "YOUR_AMAZON_LINK_2" }
+    ]
+  };
+
+  // 3. CHECK TODAY'S DATE AND LOAD MATCHING THEME
+  function loadActiveTheme() {
+    const today = new Date();
+    const currentMonth = today.getMonth(); // 0 = Jan, 11 = Dec
+    const currentDay = today.getDate();
+
+    // Find if today falls within any theme's date range
+    let activeTheme = themes.find(t => {
+      if (currentMonth > t.startMonth && currentMonth < t.endMonth) return true;
+      if (currentMonth === t.startMonth && currentDay >= t.startDay) return true;
+      if (currentMonth === t.endMonth && currentDay <= t.endDay) return true;
+      return false;
+    });
+
+    // If no holiday match, use default theme
+    if (!activeTheme) {
+      activeTheme = defaultTheme;
+    }
+
+    // Update Headline & Subtitle
+    document.getElementById("theme-headline").innerText = activeTheme.headline;
+    document.getElementById("theme-subtitle").innerText = activeTheme.subtitle;
+
+    // Build Background Image & Ornaments HTML
+    const container = document.getElementById("interactive-box");
+    let html = `<img src="${activeTheme.bgImage}" alt="${activeTheme.headline}" class="interactive-bg">`;
+
+    activeTheme.ornaments.forEach(item => {
+      html += `
+        <a href="${item.url}" target="_blank" rel="noopener" class="ornament" style="top: ${item.top}; left: ${item.left};" title="${item.title}">
+          ${item.icon} <span class="tooltip">${item.title}</span>
+        </a>
+      `;
+    });
+
+    container.innerHTML = html;
+  }
+
+  // Run automatically on page load
+  loadActiveTheme();
+</script>
