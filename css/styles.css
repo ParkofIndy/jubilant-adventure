@@ -1,4 +1,4 @@
-/*This block section is for a site wide banner
+
 /* OFFICIAL SITE BANNER */
 .site-banner {
   background: linear-gradient(135deg, var(--primary, #2f4f2f), var(--primary-light, #3f6b3f));
@@ -39,8 +39,21 @@
   padding: 6px 10px;
   border-radius: 8px;
 }
-*/
+/* Banner Logo Styling */
+.banner-logo {
+  max-height: 45px; /* Keeps the logo neatly proportioned inside the banner */
+  width: auto;      /* Preserves original aspect ratio */
+  display: block;
+  transition: transform 0.2s ease;
+}
 
+.logo-link:hover .banner-logo,
+.logo-link:active .banner-logo {
+  transform: scale(1.05); /* Optional subtle pop effect when clicked */
+}
+
+
+/*Pre Banner Modified Section.  Eliminate above this line to restore*/
 :root {
   --primary: #2f4f2f;
   --primary-light: #3f6b3f;
