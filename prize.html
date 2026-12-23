@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="robots" content="noindex, nofollow">
+    <title>Claim Your Prize - Ralph Mitchell Zoo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+      .staff-box {
+        margin-top: 25px;
+        padding: 15px;
+        background: #fff8dc;
+        border: 2px dashed #d4af37;
+        border-radius: 8px;
+        text-align: center;
+      }
+      
+      .reset-btn {
+        background: #c0392b;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        font-size: 15px;
+        font-weight: bold;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .reset-btn:active {
+        transform: scale(0.98);
+      }
+    </style>
+  </head>
+  
+  <body>
+
+    <!-- OFFICIAL PARK BANNER -->
+    <div class="site-banner">
+      <a href="index.html" class="banner-brand" style="text-decoration: none;">
+        <span class="park-name">Ralph Mitchell Zoo</span>
+        <h1 class="page-title">Scavenger Hunt Prize</h1>
+      </a>
+      <a href="index.html" class="logo-link">
+        <img src="images/page graphics/RalphMitchellZooRoundLogoSpotFINAL.pdf.png" alt="Zoo Logo" class="banner-logo">
+      </a>
+    </div>
+
+    <!-- DYNAMIC PRIZE CONTENT -->
+    <div id="prize-content"></div>
+
+    <script>
+      // SET THIS to the number required after completing the final stop
+      const finalCompletedStep = 15; 
+
+      const playing = localStorage.getItem("playing");
+      const progress = parseInt(localStorage.getItem("progress") || "0");
+      const container = document.getElementById("prize-content");
+
+      // VALID WINNER CHECK: Player has completed the hunt!
+      if (playing === "yes" && progress >= finalCompletedStep) {
+        container.innerHTML = `
+          <div class="card" style="text-align: center;">
+            <h2>🎉 CONGRATULATIONS! 🎉</h2>
+            <p style="font-size: 18px;">You have successfully finished the Scavenger Hunt!</p>
+            
+            <div style="background: #e8f5e9; border: 2px solid #2e7d32; border-radius: 10px; padding: 15px; margin: 15px 0;">
+              <h3 style="color: #2e7d32; margin-top:0;">Your Free Reward:</h3>
+              <p style="font-size: 22px; font-weight: bold; margin: 5px 0;">🌭 1 Free Hot Dog <br>or<br> 🍿 1 Free Popcorn!</p>
+            </div>
+            
+            <p>Show this screen to the staff member at the Concession Stand to redeem your reward.</p>
+
+            <!-- CONCESSION STAFF ONLY RESET -->
+            <div class="staff-box">
+              <p style="margin: 0; font-weight: bold; font-size: 13px; color: #8b6508;">
+                ⚠️ CONCESSION STAFF ONLY
+              </p>
+              <p style="font-size: 12px; margin: 5px 0 10px 0;">
+                Staff: Tap below after providing the reward to redeem this pass and reset the hunt.
+              </p>
+              <button class="reset-btn" onclick="redeemAndReset()">
+                ✅ Redeem Prize & Reset Game
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        // INVALID / CHEATER CHECK: Page accessed directly without finishing
+        container.innerHTML = `
+          <div class="card" style="text-align: center;">
+            <h2 style="color: #c0392b;">Nice Try! 🕵️‍♂️</h2>
+            <p style="font-size: 16px;">
+              Sorry, if you want a free prize you have to complete the hunt first!
+            </p>
+            <p style="margin-top: 20px;">
+              <a href="index.html" style="display: inline-block; padding: 10px 18px; background: var(--primary, #2f4f2f); color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                🔍 Click here for your first clue
+              </a>
+            </p>
+          </div>
+        `;
+      }
+
+      // FUNCTION: Clears player progress and resets game
+      function redeemAndReset() {
+        if (confirm("Concession Staff: Confirm prize handed out and reset player progress?")) {
+          localStorage.setItem("playing", "no");
+          localStorage.setItem("progress", "0");
+          alert("Prize redeemed! The game has been reset.");
+          window.location.href = "index.html";
+        }
+      }
+    </script>
+    
+  </body>
+</html>
