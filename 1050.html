@@ -69,7 +69,7 @@
       // ==========================================
       // 5. CHANGE THESE VALUES FOR EACH NEW PAGE
       // ==========================================
-      const locationName = "[Location Name]";
+      const locationName = "1050 Steam Train";
       const requiredStep = 15; // The step number required to reach this page
       const nextStep = 16;     // The next step number recorded upon arrival
       const nextClueText = "Find the giant splash pad near the concession stand.";
@@ -86,7 +86,7 @@
           document.getElementById("game").innerHTML = `
             <div class="card">
               <h2>CORRECT! 🎉</h2>
-              <p>You found the <strong>$1050 Steam Engine</strong>!</p>
+              <p>You found the <strong>${locationName}</strong>!</p>
               <p><strong>Next Clue:</strong> ${nextClueText}</p>
             </div>
           `;
