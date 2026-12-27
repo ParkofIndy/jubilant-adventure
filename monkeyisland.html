@@ -65,7 +65,7 @@
       // ==========================================
       // 5. CHANGE THESE VALUES FOR EACH NEW PAGE
       // ==========================================
-      const locationName = "[Location Name]";
+      const locationName = "Monkey Island";
       const requiredStep = 1; // The step number required to reach this page
       const nextStep = 2;     // The next step number recorded upon arrival
       const nextClueText = "We creep, slither and climb all day, come find where the small creatures stay.";
@@ -82,7 +82,7 @@
           document.getElementById("game").innerHTML = `
             <div class="card">
               <h2>CORRECT! 🎉</h2>
-              <p>You found <strong>${Monkey Island}</strong>!</p>
+              <p>You found <strong>${locationName}</strong>!</p>
               <p><strong>Next Clue:</strong> ${nextClueText}</p>
             </div>
           `;
